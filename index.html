@@ -1,0 +1,37 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renda Extra Fácil</title>
+</head>
+<body>
+    <h1>Renda Extra Fácil</h1>
+    <div id="chat">
+        <input type="text" id="userInput" placeholder="Digite sua dúvida...">
+        <button onclick="enviar()">Enviar</button>
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        async function enviar() {
+            const textoPrompt = document.getElementById('userInput').value;
+            // Insere a tua chave aqui:
+            const apiKey = "AIzaSyAQ.Ab8RN6I0YaMxQkzaSNmO1H5an6zT9fH0ss5vpVbv5fPa6ZWLfA"; 
+            const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + apiKey;
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: textoPrompt }] }]
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('resultado').innerText = data.candidates[0].content.parts[0].text;
+            } catch (error) {
+                document.getElementById('resultado').innerText = "Erro ao conectar: " + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
